@@ -76,7 +76,8 @@ import fThis from './ch08/p99_f_this.js';
 import objInstantiation from './ch09/p01_factory.js';
 import { instanceClassIdentity } from './ch09/p02_class_id.js';
 import sTypeof_v2 from './ch09/p05_class_id.js';
-import sTest from './test/labelValue.js';
+//import sTest from './test/labelValue.js';
+//import createPromise from './modern/p01_promise.js';
 
 const chapters = [
     { num: 2, desc: 'Lexical structure' },
@@ -87,7 +88,8 @@ const chapters = [
     { num: 7, desc: 'Arrays' },
     { num: 8, desc: 'Functions' },
     { num: 9, desc: 'Classes & modules' },
-    { num: 99, desc: 'Test' }
+//    { num: 98, desc: 'Modern' },
+//    { num: 99, desc: 'Test' }
 ];
 
 const paragraphs = [
@@ -156,7 +158,9 @@ const paragraphs = [
     { chapter: 9, num: 2, desc: 'Class identity' },
     { chapter: 9, num: 5, desc: 'Object instance types' },
 
-    { chapter: 99, num: 0, desc: 'Test' }
+//    { chapter: 98, num: 0, desc: 'Promises' },
+
+//    { chapter: 99, num: 0, desc: 'Test' }
 ];
 
 const functionality = [
@@ -362,7 +366,9 @@ const functionality = [
 
     { chapter: 9, paragraph: 5, num: 146, desc: 'typeof_v2', code: sTypeof_v2 },
 
-    { chapter: 99, paragraph: 0, num: 147, desc: 'Test code', code: sTest }
+//    { chapter: 98, paragraph: 0, num: 147, desc: 'Promises', code: sTest }
+
+//    { chapter: 99, paragraph: 0, num: 147, desc: 'Test code', code: sTest }
 ];
 
 export { chapters, paragraphs, functionality };
