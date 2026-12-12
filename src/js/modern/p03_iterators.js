@@ -28,7 +28,7 @@ let iterStep = iterLEIs.next();
 //the done property will be true when the iterator has reached the end
 //of the array (else false).
 while( !iterStep.done ) {
-   console.log(`${iterStep.value.data.id}`);
+   console.log(`${iterStep.value?.data?.id}`);
 
    iterStep = iterLEIs.next();
 }
