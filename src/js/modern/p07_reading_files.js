@@ -1,3 +1,8 @@
+//Import the RateLimiter class from John Hurliman's limiter package.
+//https://github.com/jhurliman/node-rate-limiter (npm i limiter)
+import { RateLimiter } from 'limiter';
+
+//Import the readFile and opendir functions from the Node.js fs/promises module
 import { readFile, opendir } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -14,61 +19,40 @@ async function* generateFilePaths(dir) {
    }
 }
 
+//Instantiate an iterator object from the async generator function
 const iterFilePaths = generateFilePaths('../../assets/test');
 
+//Instantiate a RateLimiter object to limit the number of take-offs
+//from the airport to one per second (i.e. the airport's capacity)
+const limiter = new RateLimiter({ tokensPerInterval: 1, interval: 1000 });
+
 for await (const filePath of iterFilePaths) {
+   //Read the file specified in the filePath asynchronously. The
+   //file contains (simulated) JSON data representing flight info.
    readFile( filePath, { encoding: 'utf8' } )
-      .then(data => {
-         const oFlight = JSON.parse(data);
-         console.log(`Parsed data for: ${oFlight.flight} to ${oFlight.destination}`);
+      .then(data => { //File read successfully
+         let oFlight = null;
+
+         //Parse the JSON data from the file
+         try {
+            oFlight = JSON.parse(data)
+         }
+         catch (err) {
+            console.error(`Error parsing JSON data from file ${filePath}`);
+            console.error(err.message);
+
+            return; //Skip this file and move to the next one
+         }
+
+         //Log the parsed flight data to the console
+         console.log(`Fight: ${oFlight.flight} to ${oFlight.destination}, asking clearance for take-off.`);
+
+         //Take-offs from the airport are limited to one per second.
+         limiter.removeTokens(1)
+            .then(() => {
+               console.log(`Flight ${oFlight.flight} cleared for take-off.`);
+            })
+            .catch(() => console.error(`Flight ${oFlight.flight} please return to the gate.`));
       })
-      .catch(err => {
-         console.error(`Error reading file ${filePath}:`, err);
-      });
+      .catch(err => console.error(`Error reading file ${filePath}: `, err));
 }
-
-/*
-//Array LEIs has an async iterator that yields each LEI with a delay
-//The async iterator references a async generator function that yields
-//each LEI after a forced delay of 500ms
-LEIs[Symbol.asyncIterator] = async function* () {
-   for (const lei of LEIs) {
-      //Simulate network/processing delay
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      yield lei;
-   }
-}
-
-//Top level await is allowed in modules, so we can use it here to pause
-//the execution of the code until the async iterator is done
-console.log("Starting fetch...");
-
-try {
-   //The for await...of loop will pause the execution of the code until
-   //the async iterator yields the next value.
-   for await (const lei of LEIs) {
-      console.log(`Fetching: ${lei}`);
-      
-      const response = await fetch(
-         `https://api.gleif.org/api/v1/lei-records/${lei}`,
-         { method: 'GET', headers: { 'Accept': 'application/vnd.api+json' } }
-      );
-
-      if (!response.ok) {
-         console.warn(`Warning: ${response.status} for ${lei}`);
-         continue; // Skip this one and move to next
-      }
-
-      const leiRec = await response.json();
-
-      const name = leiRec.data?.attributes?.entity?.legalName?.name || 'No data';
-      console.log(`Received data for: ${name}`);
-   }
-}
-catch (err) {
-   console.error("A fatal error occurred during iteration:", err.message);
-}
-
-console.log("Done!");
-*/
