@@ -1,6 +1,7 @@
 {
   "type": "module",
   "dependencies": {
+    "csvtojson": "^2.0.14",
     "limiter": "^4.1.0"
   },
   "devDependencies": {

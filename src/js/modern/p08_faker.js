@@ -24,7 +24,7 @@ for(let i = 0; i < 10000; i++) {
 
 const out = arr.reduce((acc, curr) => {
    let strCompany = '';
-   Object.keys(curr).forEach(key => strCompany += curr[key] + ',');
+   Object.keys(curr).forEach(key => strCompany += `"${curr[key]}",`);
    acc.push(strCompany.slice(0, -1)); // Remove trailing comma
    return acc;
 }, []);

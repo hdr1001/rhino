@@ -30,7 +30,12 @@ for await (const str of readStreamII) {
    console.log(str)
 }
 
-//Create a copy of the input file transferring the data read to a write stream
+//Create a copy of the input file transferring the data read to a write stream.
+//This will work just fine if the read and write streams operate at the same
+//speed or if the write stream can process data quicker than the read stream.
+//However, things can go catastrophically wrong if the speed of the read stream
+//is higher than the speed of the write stream. It is therefore better to use
+//pipes
 const readStreamIII = createReadStream('./fakerdata.csv', { encoding: 'utf8' });
 const writeStream = createWriteStream('./fdcopy.csv', { encoding: 'utf8' });
 
