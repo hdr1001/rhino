@@ -29,13 +29,13 @@ const limiter = new RateLimiter({ tokensPerInterval: 1, interval: 1000 });
 for await (const filePath of iterFilePaths) {
    //Read the file specified in the filePath asynchronously. The
    //file contains (simulated) JSON data representing flight info.
-   readFile( filePath, { encoding: 'utf8' } )
+   readFile( filePath ) //In this case no need for parameter ", { encoding: 'utf8' }"
       .then(data => { //File read successfully
          let oFlight = null;
 
          //Parse the JSON data from the file
          try {
-            oFlight = JSON.parse(data)
+            oFlight = JSON.parse(data) //Buffer is automatically coerced to a string 
          }
          catch (err) {
             console.error(`Error parsing JSON data from file ${filePath}`);

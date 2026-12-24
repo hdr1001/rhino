@@ -36,8 +36,8 @@ for await (const str of readStreamII) {
 //However, things can go catastrophically wrong if the speed of the read stream
 //is higher than the speed of the write stream. It is therefore better to use
 //pipes
-const readStreamIII = createReadStream('./fakerdata.csv', { encoding: 'utf8' });
-const writeStream = createWriteStream('./fdcopy.csv', { encoding: 'utf8' });
+const readStreamIII = createReadStream('./fakerdata.csv');
+const writeStream = createWriteStream('./fdcopy.csv');
 
 readStreamIII.on('end', () => writeStream.end())
 
