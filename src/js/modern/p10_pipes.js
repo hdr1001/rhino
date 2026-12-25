@@ -97,8 +97,10 @@ const stringifier = new Transform({
 //Put together the pipeline
 readStream
    .pipe(csv({ delimiter: ',' }, { objectMode: true })) // CSV -> Objects
+//   .on('data', obj => console.log(Object.keys(obj).length))
    .on('error', err => console.error('Read Error:', err.message))
    .pipe(new ObjTransformv2())                          // Objects -> Slimmed Objects
+//   .on('data', obj => console.log(Object.keys(obj).length))
    .on('error', err => console.error('Transform Error:', err.message))
    .pipe(stringifier)                                   // Slimmed Objects -> Strings
    .pipe( createWriteStream('./fdfake.txt') )           // Strings -> File
