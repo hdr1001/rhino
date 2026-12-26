@@ -1,4 +1,4 @@
-//Solving the backpressure problem, pipes
+//Solving the backpressure problem, a pipeline
 import csv from 'csvtojson';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { pipeline, Transform } from 'node:stream';
